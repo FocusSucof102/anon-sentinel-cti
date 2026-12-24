@@ -79,10 +79,10 @@ def _run_scan_with_progress(tok: str, cid: str) -> None:
     a1_b2 = [r for r in reps if r.get("status") in ("CONFIRMED", "DIRECT_EVIDENCE")]
     lines = [f"✅ <b>Skan zakończony ({datetime.now().strftime('%H:%M:%S')})</b>\n<code>[██████████] 100%</code> Zweryfikowane alerty A1/B2: <b>{len(a1_b2)}</b>\n"]
     for r in a1_b2[:6]:
-        s = (r.get("summary") or "").replace("<", "").replace(">", "")[:140]
+        s = (r.get("summary") or "").replace("<", "").replace(">", "")[:290]
         u = r.get("url") or ""
         lnk = f" (<a href=\"{u}\">Czytaj</a>)" if u.startswith("http") else ""
-        lines.append(f"🛡️ <b>[{r.get('source')}]</b> <b>{r.get('title', '')[:85]}</b>{lnk}\n<i>{s}...</i>\n")
+        lines.append(f"🛡️ <b>[{r.get('source')}]</b> <b>{r.get('title', '')[:85]}</b>{lnk}\n<i>{s}</i>\n")
     if mid:
         _tg_post(tok, "editMessageText", {"chat_id": cid, "message_id": mid, "text": "\n".join(lines), "parse_mode": "HTML", "disable_web_page_preview": True, "reply_markup": _menu_kb()})
 

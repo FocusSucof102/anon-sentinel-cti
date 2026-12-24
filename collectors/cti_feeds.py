@@ -31,7 +31,7 @@ def fetch_cti(cfg: dict) -> list[dict]:
             cve = v.get("cveID", "")
             prod = f"{v.get('vendorProject', '')} {v.get('product', '')}".strip()
             desc = v.get("shortDescription", "")
-            out.append({"source": cfg["name"], "role": "EVIDENCE", "weight": cfg["weight"], "title": f"[{cve}] {prod}: {v.get('vulnerabilityName', '')}"[:95], "summary": f"Dodano: {v.get('dateAdded')} | {desc}"[:220], "url": f"https://nist.gov{cve}", "text": f"{cve} {prod} {desc}", "ts": datetime.now(timezone.utc).isoformat()})
+            out.append({"source": cfg["name"], "role": "EVIDENCE", "weight": cfg["weight"], "title": f"[{cve}] {prod}: {v.get('vulnerabilityName', '')}"[:95], "summary": f"Dodano: {v.get('dateAdded')} | {desc}"[:220], "url": f"https://nvd.nist.gov/vuln/detail/{cve}", "text": f"{cve} {prod} {desc}", "ts": datetime.now(timezone.utc).isoformat()})
     elif st == "feodo_c2":
         for it in (data if isinstance(data, list) else [])[:6]:
             ip, mal, ctry = it.get("ip_address", ""), it.get("malware", "Botnet C2"), it.get("country", "??")
@@ -47,11 +47,11 @@ def fetch_cti(cfg: dict) -> list[dict]:
             cid = c.get("id", "")
             descs = [d.get("value", "") for d in c.get("descriptions", []) if d.get("lang") == "en"]
             desc = descs[0] if descs else ""
-            out.append({"source": cfg["name"], "role": "EVIDENCE", "weight": cfg["weight"], "title": f"[CRITICAL] {cid}: {desc[:75]}", "summary": desc[:220], "url": f"https://nist.gov{cid}", "text": f"{cid} critical vulnerability {desc}", "ts": datetime.now(timezone.utc).isoformat()})
+            out.append({"source": cfg["name"], "role": "EVIDENCE", "weight": cfg["weight"], "title": f"[CRITICAL] {cid}: {desc[:75]}", "summary": desc[:220], "url": f"https://nvd.nist.gov/vuln/detail/{cid}", "text": f"{cid} critical vulnerability {desc}", "ts": datetime.now(timezone.utc).isoformat()})
     elif st == "ransomware":
         for it in (data if isinstance(data, list) else [])[:6]:
             grp = it.get("group_name", "Ransomware")
-            victim = it.get("post_title", "Nieznany cel")
+            victim = it.get("victim") or it.get("post_title") or "Nieujawniony cel"
             ctry = it.get("country", "??")
-            out.append({"source": cfg["name"], "role": "EVIDENCE", "weight": cfg["weight"], "title": f"Ransomware [{grp}]: {victim[:65]} ({ctry})", "summary": f"Opublikowano: {it.get('published', '')[:16]} | Kraj: {ctry}", "url": "https://ransomware.live", "text": f"ransomware breach leak {grp} {victim} {ctry}", "ts": datetime.now(timezone.utc).isoformat()})
+            out.append({"source": cfg["name"], "role": "EVIDENCE", "weight": cfg["weight"], "title": f"Ransomware [{grp}]: {victim[:65]} ({ctry})", "summary": f"Opublikowano: {(it.get('discovered') or it.get('published') or 'dzisiaj')[:16]} | Kraj: {ctry}", "url": "https://ransomware.live", "text": f"ransomware breach leak {grp} {victim} {ctry}", "ts": datetime.now(timezone.utc).isoformat()})
     return out
