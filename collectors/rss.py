@@ -16,5 +16,5 @@ def fetch_rss(cfg: dict) -> list[dict]:
         desc = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", item.findtext("description") or "")).strip()
         blob = f"{title} {desc}".lower()
         if title and any(t in blob for t in ALERT_TRIGGERS):
-            out.append({"source": cfg["name"], "role": cfg["role"], "weight": cfg["weight"], "title": title, "summary": desc[:220], "url": link, "text": f"{title}. {desc[:300]}", "ts": datetime.now(timezone.utc).isoformat()})
+            out.append({"source": cfg["name"], "role": cfg["role"], "weight": cfg["weight"], "title": title, "summary": desc[:1200], "url": link, "text": f"{title}. {desc[:1200]}", "ts": datetime.now(timezone.utc).isoformat()})
     return out
