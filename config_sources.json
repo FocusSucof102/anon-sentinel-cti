@@ -1,0 +1,55 @@
+{
+  "sources": [
+    {
+      "name": "CISA_KEV",
+      "type": "cti",
+      "subtype": "cisa_kev",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "role": "EVIDENCE",
+      "weight": 0.99
+    },
+    {
+      "name": "AbuseCH_C2",
+      "type": "cti",
+      "subtype": "feodo_c2",
+      "url": "https://feodotracker.abuse.ch/downloads/ipblocklist_recommended.json",
+      "role": "EVIDENCE",
+      "weight": 0.95
+    },
+    {
+      "name": "CERT_PL",
+      "type": "rss",
+      "url": "https://cert.pl/feed/",
+      "role": "EVIDENCE",
+      "weight": 0.98
+    },
+    {
+      "name": "Niebezpiecznik",
+      "type": "rss",
+      "url": "https://niebezpiecznik.pl/feed/",
+      "role": "EVIDENCE",
+      "weight": 0.88
+    },
+    {
+      "name": "YourAnonCentral",
+      "type": "bsky",
+      "actor": "youranoncentral.bsky.social",
+      "role": "CLAIM",
+      "weight": 0.45
+    },
+    {
+      "name": "YourAnonNews",
+      "type": "bsky",
+      "actor": "youranonnews.bsky.social",
+      "role": "CLAIM",
+      "weight": 0.4
+    },
+    {
+      "name": "MalwareTech_Bsky",
+      "type": "bsky",
+      "actor": "malwaretech.com",
+      "role": "CLAIM",
+      "weight": 0.85
+    }
+  ]
+}

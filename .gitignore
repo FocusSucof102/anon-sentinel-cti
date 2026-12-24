@@ -1,0 +1,5 @@
+tg_config.json
+*.txt
+data/
+__pycache__/
+*.pyc
