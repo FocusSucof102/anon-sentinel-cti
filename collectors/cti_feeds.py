@@ -4,10 +4,23 @@ from datetime import datetime, timezone
 
 def fetch_cti(cfg: dict) -> list[dict]:
     """Pobiera ustrukturyzowane dane o lukach, C2, URLhaus, ransomware i phishingu."""
-    req = urllib.request.Request(cfg["url"], headers={"User-Agent": "AnonSentinel-CTI/3.2"})
+    url = cfg["url"]
+    if cfg.get("subtype") == "nvd_crit":
+        from datetime import timedelta
+        s_dt = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%dT00:00:00.000")
+        e_dt = datetime.now(timezone.utc).strftime("%Y-%m-%dT23:59:59.000")
+        url += f"&pubStartDate={s_dt}&pubEndDate={e_dt}"
+    req = urllib.request.Request(url, headers={"User-Agent": "AnonSentinel-CTI/3.3"})
     with urllib.request.urlopen(req, timeout=20) as r:
         raw = r.read().decode("utf-8", errors="ignore")
     out, st = [], cfg.get("subtype")
+    if st == "urlhaus_csv":
+        for ln in [l for l in raw.splitlines() if l and not l.startswith("#")][:6]:
+            cols = [c.strip("\"") for c in ln.split(",")]
+            if len(cols) >= 7:
+                u, threat, tags = cols[2], cols[5], cols[6]
+                out.append({"source": cfg["name"], "role": "EVIDENCE", "weight": cfg["weight"], "title": f"Malware URL [{threat}]: {u[:60]}", "summary": f"Status: {cols[3]} | Tagi: {tags or 'brak'}", "url": cols[7] if len(cols) > 7 else "https://abuse.ch", "text": f"malware urlhaus {threat} {tags} {u}", "ts": datetime.now(timezone.utc).isoformat()})
+        return out
     if st == "openphish":
         for u in [ln.strip() for ln in raw.splitlines() if ln.strip().startswith("http")][:6]:
             out.append({"source": cfg["name"], "role": "EVIDENCE", "weight": cfg["weight"], "title": f"Aktywny Phishing: {u[:75]}", "summary": f"Zweryfikowany adres phishingowy OpenPhish: {u[:160]}", "url": "https://openphish.com", "text": f"phishing scam credential {u}", "ts": datetime.now(timezone.utc).isoformat()})

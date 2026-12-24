@@ -35,8 +35,8 @@
     {
       "name": "AbuseCH_URL",
       "type": "cti",
-      "subtype": "urlhaus",
-      "url": "https://urlhaus-api.abuse.ch/v1/urls/recent/limit/6/",
+      "subtype": "urlhaus_csv",
+      "url": "https://urlhaus.abuse.ch/downloads/csv_recent/",
       "role": "EVIDENCE",
       "weight": 0.93
     },
@@ -44,7 +44,7 @@
       "name": "OpenPhish_Feed",
       "type": "cti",
       "subtype": "openphish",
-      "url": "https://https://openphish.com",
+      "url": "https://openphish.com/feed.txt",
       "role": "EVIDENCE",
       "weight": 0.91
     },
@@ -86,14 +86,14 @@
     {
       "name": "Cloudflare_Status",
       "type": "rss",
-      "url": "https://https://cloudflarestatus.com",
+      "url": "https://https://cloudflarestatus.com/history.rss",
       "role": "EVIDENCE",
       "weight": 0.92
     },
     {
       "name": "Kraken_Status",
       "type": "rss",
-      "url": "https://https://kraken.com",
+      "url": "https://https://kraken.com/history.rss",
       "role": "EVIDENCE",
       "weight": 0.9
     },
