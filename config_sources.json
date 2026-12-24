@@ -93,7 +93,7 @@
     {
       "name": "Kraken_Status",
       "type": "rss",
-      "url": "https://status.://kraken.com",
+      "url": "https://status.https://kraken.com",
       "role": "EVIDENCE",
       "weight": 0.9
     },
