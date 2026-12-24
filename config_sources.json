@@ -33,10 +33,10 @@
       "weight": 0.95
     },
     {
-      "name": "MalwareBazaar",
+      "name": "AbuseCH_SSLBL",
       "type": "cti",
       "subtype": "threatfox_csv",
-      "url": "https://bazaar.abuse.ch/export/csv/recent/",
+      "url": "https://sslbl.abuse.ch/blacklist/sslipblacklist.csv",
       "role": "EVIDENCE",
       "weight": 0.93
     },
