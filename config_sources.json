@@ -33,10 +33,10 @@
       "weight": 0.95
     },
     {
-      "name": "ThreatFox_IOC",
+      "name": "MalwareBazaar",
       "type": "cti",
       "subtype": "threatfox_csv",
-      "url": "https://threatfox.abuse.ch/export/csv/recent/",
+      "url": "https://bazaar.abuse.ch/export/csv/recent/",
       "role": "EVIDENCE",
       "weight": 0.93
     },
@@ -93,7 +93,7 @@
     {
       "name": "Kraken_Status",
       "type": "rss",
-      "url": "https://kraken.com/history.rss",
+      "url": "https://https://kraken.com/history.rss",
       "role": "EVIDENCE",
       "weight": 0.9
     },
