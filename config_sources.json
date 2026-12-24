@@ -33,10 +33,10 @@
       "weight": 0.95
     },
     {
-      "name": "AbuseCH_URL",
+      "name": "ThreatFox_IOC",
       "type": "cti",
-      "subtype": "urlhaus_csv",
-      "url": "https://urlhaus.abuse.ch/downloads/csv_recent/",
+      "subtype": "threatfox_csv",
+      "url": "https://threatfox.abuse.ch/export/csv/recent/",
       "role": "EVIDENCE",
       "weight": 0.93
     },
@@ -86,14 +86,14 @@
     {
       "name": "Cloudflare_Status",
       "type": "rss",
-      "url": "https://https://cloudflarestatus.com/history.rss",
+      "url": "https://cloudflarestatus.com/history.rss",
       "role": "EVIDENCE",
       "weight": 0.92
     },
     {
       "name": "Kraken_Status",
       "type": "rss",
-      "url": "https://https://kraken.com/history.rss",
+      "url": "https://kraken.com/history.rss",
       "role": "EVIDENCE",
       "weight": 0.9
     },
@@ -102,21 +102,24 @@
       "type": "bsky",
       "actor": "youranoncentral.bsky.social",
       "role": "CLAIM",
-      "weight": 0.45
+      "weight": 0.45,
+      "url": ""
     },
     {
       "name": "YourAnonNews",
       "type": "bsky",
       "actor": "youranonnews.bsky.social",
       "role": "CLAIM",
-      "weight": 0.4
+      "weight": 0.4,
+      "url": ""
     },
     {
       "name": "MalwareTech_Bsky",
       "type": "bsky",
       "actor": "malwaretech.com",
       "role": "CLAIM",
-      "weight": 0.85
+      "weight": 0.85,
+      "url": ""
     }
   ]
 }

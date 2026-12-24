@@ -14,7 +14,7 @@ def fetch_cti(cfg: dict) -> list[dict]:
     with urllib.request.urlopen(req, timeout=20) as r:
         raw = r.read().decode("utf-8", errors="ignore")
     out, st = [], cfg.get("subtype")
-    if st == "urlhaus_csv":
+    if st == "threatfox_csv":
         for ln in [l for l in raw.splitlines() if l and not l.startswith("#")][:6]:
             cols = [c.strip("\"") for c in ln.split(",")]
             if len(cols) >= 7:
