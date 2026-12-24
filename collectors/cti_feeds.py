@@ -1,25 +1,44 @@
-"""Profesjonalne kanaly CTI (CISA KEV JSON oraz Abuse.ch Botnet C2) bez szumu publicystycznego."""
+"""Profesjonalne kanaly CTI (CISA KEV, Abuse.ch, NVD, Ransomware.live, OpenPhish)."""
 import json, urllib.request
 from datetime import datetime, timezone
 
 def fetch_cti(cfg: dict) -> list[dict]:
-    """Pobiera ustrukturyzowane dane o aktywnie wykorzystywanych lukach lub serwerach C2."""
-    req = urllib.request.Request(cfg["url"], headers={"User-Agent": "AnonSentinel-CTI/3.0"})
+    """Pobiera ustrukturyzowane dane o lukach, C2, URLhaus, ransomware i phishingu."""
+    req = urllib.request.Request(cfg["url"], headers={"User-Agent": "AnonSentinel-CTI/3.2"})
     with urllib.request.urlopen(req, timeout=20) as r:
-        data = json.loads(r.read().decode("utf-8"))
-    out = []
-    if cfg.get("subtype") == "cisa_kev":
-        vulns = sorted(data.get("vulnerabilities", []), key=lambda x: x.get("dateAdded", ""), reverse=True)[:8]
-        for v in vulns:
+        raw = r.read().decode("utf-8", errors="ignore")
+    out, st = [], cfg.get("subtype")
+    if st == "openphish":
+        for u in [ln.strip() for ln in raw.splitlines() if ln.strip().startswith("http")][:6]:
+            out.append({"source": cfg["name"], "role": "EVIDENCE", "weight": cfg["weight"], "title": f"Aktywny Phishing: {u[:75]}", "summary": f"Zweryfikowany adres phishingowy OpenPhish: {u[:160]}", "url": "https://openphish.com", "text": f"phishing scam credential {u}", "ts": datetime.now(timezone.utc).isoformat()})
+        return out
+    data = json.loads(raw)
+    if st == "cisa_kev":
+        for v in sorted(data.get("vulnerabilities", []), key=lambda x: x.get("dateAdded", ""), reverse=True)[:8]:
             cve = v.get("cveID", "")
             prod = f"{v.get('vendorProject', '')} {v.get('product', '')}".strip()
             desc = v.get("shortDescription", "")
             out.append({"source": cfg["name"], "role": "EVIDENCE", "weight": cfg["weight"], "title": f"[{cve}] {prod}: {v.get('vulnerabilityName', '')}"[:95], "summary": f"Dodano: {v.get('dateAdded')} | {desc}"[:220], "url": f"https://nist.gov{cve}", "text": f"{cve} {prod} {desc}", "ts": datetime.now(timezone.utc).isoformat()})
-    elif cfg.get("subtype") == "feodo_c2":
-        items = data if isinstance(data, list) else []
-        for it in items[:6]:
-            ip = it.get("ip_address", "")
-            mal = it.get("malware", "Botnet C2")
-            country = it.get("country", "??")
-            out.append({"source": cfg["name"], "role": "EVIDENCE", "weight": cfg["weight"], "title": f"Aktywny C2 [{mal}]: {ip} ({country})", "summary": f"Port: {it.get('port')} | Status: {it.get('status')} | Ostatnio: {it.get('last_online')}", "url": "https://abuse.ch", "text": f"malware c2 botnet {mal} {ip} {country}", "ts": datetime.now(timezone.utc).isoformat()})
+    elif st == "feodo_c2":
+        for it in (data if isinstance(data, list) else [])[:6]:
+            ip, mal, ctry = it.get("ip_address", ""), it.get("malware", "Botnet C2"), it.get("country", "??")
+            out.append({"source": cfg["name"], "role": "EVIDENCE", "weight": cfg["weight"], "title": f"Aktywny C2 [{mal}]: {ip} ({ctry})", "summary": f"Port: {it.get('port')} | Status: {it.get('status')} | Ostatnio: {it.get('last_online')}", "url": "https://abuse.ch", "text": f"malware c2 botnet {mal} {ip} {ctry}", "ts": datetime.now(timezone.utc).isoformat()})
+    elif st == "urlhaus":
+        for it in (data.get("urls") or [])[:6]:
+            u, threat = it.get("url", ""), it.get("threat", "malware")
+            tags = ", ".join(it.get("tags") or [])
+            out.append({"source": cfg["name"], "role": "EVIDENCE", "weight": cfg["weight"], "title": f"Malware URL [{threat}]: {u[:65]}", "summary": f"Status: {it.get('url_status')} | Tagi: {tags or 'brak'}", "url": it.get("urlhaus_reference", "https://abuse.ch"), "text": f"malware urlhaus {threat} {tags} {u}", "ts": datetime.now(timezone.utc).isoformat()})
+    elif st == "nvd_crit":
+        for item in (data.get("vulnerabilities") or [])[:6]:
+            c = item.get("cve", {})
+            cid = c.get("id", "")
+            descs = [d.get("value", "") for d in c.get("descriptions", []) if d.get("lang") == "en"]
+            desc = descs[0] if descs else ""
+            out.append({"source": cfg["name"], "role": "EVIDENCE", "weight": cfg["weight"], "title": f"[CRITICAL] {cid}: {desc[:75]}", "summary": desc[:220], "url": f"https://nist.gov{cid}", "text": f"{cid} critical vulnerability {desc}", "ts": datetime.now(timezone.utc).isoformat()})
+    elif st == "ransomware":
+        for it in (data if isinstance(data, list) else [])[:6]:
+            grp = it.get("group_name", "Ransomware")
+            victim = it.get("post_title", "Nieznany cel")
+            ctry = it.get("country", "??")
+            out.append({"source": cfg["name"], "role": "EVIDENCE", "weight": cfg["weight"], "title": f"Ransomware [{grp}]: {victim[:65]} ({ctry})", "summary": f"Opublikowano: {it.get('published', '')[:16]} | Kraj: {ctry}", "url": "https://ransomware.live", "text": f"ransomware breach leak {grp} {victim} {ctry}", "ts": datetime.now(timezone.utc).isoformat()})
     return out

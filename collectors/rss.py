@@ -2,7 +2,7 @@
 import re, urllib.request, xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
-ALERT_TRIGGERS = ("cve-20", "uwaga na", "ostrzeżenie", "ostrzezenie", "kampania phishing", "wyciek danych", "krytyczna podatność", "podatności w oprogramowaniu")
+ALERT_TRIGGERS = ("cve-20", "uwaga na", "ostrzeżenie", "ostrzezenie", "kampania phishing", "wyciek danych", "krytyczna podatność", "podatności w oprogramowaniu", "advisory", "outage", "incident", "degraded", "investigating")
 
 def fetch_rss(cfg: dict) -> list[dict]:
     """Pobiera wylacznie techniczne ostrzezenia i podatnosci CVE z kanalow RSS."""
