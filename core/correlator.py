@@ -42,7 +42,10 @@ def correlate(items: list[dict]) -> list[dict]:
     for ev in evidences:
         by_src.setdefault(ev["source"], []).append(ev)
     mixed_ev = [e for grp in zip_longest(*by_src.values()) for e in grp if e is not None]
-    for ev in mixed_ev[:16]:
-        reports.append({"source": ev["source"], "title": ev["title"], "summary": extract_essence(ev["title"], ev.get("summary") or ev["text"]), "url": ev.get("url", ""), "status": "DIRECT_EVIDENCE", "admiralty": "A1 (Zweryfikowane CTI)", "confirmed_by": [ev["source"]], "domains": _classify_domain(ev["text"])})
+    for ev in mixed_ev[:24]:
+        doms = _classify_domain(ev["text"])
+        is_noise_rw = (ev.get("source") == "Ransomware_Live" and doms == ["GENERAL_SEC"] and "(PL)" not in ev.get("title","") and "(EU)" not in ev.get("title","") and "(DE)" not in ev.get("title",""))
+        st_lbl = "ARCHIVE_ONLY" if is_noise_rw else "DIRECT_EVIDENCE"
+        reports.append({"source": ev["source"], "title": ev["title"], "summary": extract_essence(ev["title"], ev.get("summary") or ev["text"]), "url": ev.get("url", ""), "status": st_lbl, "admiralty": "A1 (Archiwum 100Y)" if is_noise_rw else "A1 (Zweryfikowane CTI)", "confirmed_by": [ev["source"]], "domains": doms})
     reports.sort(key=lambda r: {"CONFIRMED": 0, "DIRECT_EVIDENCE": 1, "UNVERIFIED_NOISE": 2}.get(r["status"], 9))
     return reports

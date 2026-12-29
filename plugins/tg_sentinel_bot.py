@@ -93,10 +93,10 @@ def _run_scan_with_progress(tok: str, cid: str) -> None:
     a1_b2 = [r for r in reps if r.get("status") in ("CONFIRMED", "DIRECT_EVIDENCE")]
     lines = [f"✅ <b>Skan zakończony ({datetime.now().strftime('%H:%M:%S')})</b>\n<code>[██████████] 100%</code> Zweryfikowane alerty A1/B2: <b>{len(a1_b2)}</b>\n"]
     for r in a1_b2[:6]:
-        s = (r.get("summary") or "").replace("<", "").replace(">", "")[:140]
+        s = (r.get("summary") or "").replace("<", "").replace(">", "")[:280]
         u = r.get("url") or ""
         lnk = f" (<a href=\"{u}\">Czytaj</a>)" if u.startswith("http") else ""
-        lines.append(f"🛡️ <b>[{r.get('source')}]</b> <b>{r.get('title', '')[:85]}</b>{lnk}\n<i>{s}...</i>\n")
+        lines.append(f"🛡️ <b>[{str(r.get('source','')).replace('_',' ')}]</b> <b>{r.get('title', '')[:85]}</b>{lnk}\n<i>{s}...</i>\n")
     if mid:
         _tg_post(tok, "editMessageText", {"chat_id": cid, "message_id": mid, "text": "\n".join(lines), "parse_mode": "HTML", "disable_web_page_preview": True, "reply_markup": _menu_kb()})
 
@@ -117,7 +117,7 @@ def on_report_ready(reports: list, plugins_dir: str = "") -> None:
     json.dump(sorted(sent)[-500:], open(SENT_DB, "w", encoding="utf-8"), indent=2)
     lines = [f"🚨 <b>ANON SENTINEL — NOWE ALERTY ({datetime.now().strftime('%H:%M')})</b>\n"]
     for rep in fresh[:8]:
-        lines.append(f"{'🚨' if rep.get('status')=='CONFIRMED' else '🛡️'} <b>[{rep.get('admiralty','')}]</b> <b>{rep.get('source','')}</b> ({', '.join(rep.get('domains',[]))}):\n{rep.get('title','')[:130]}\n")
+        lines.append(f"{'🚨' if rep.get('status')=='CONFIRMED' else '🛡️'} <b>[{rep.get('admiralty','')}]</b> <b>{str(rep.get('source','')).replace('_',' ')}</b> ({', '.join(rep.get('domains',[]))}):\n{rep.get('title','')[:130]}\n")
     _tg_post(tok, "sendMessage", {"chat_id": cid, "text": "\n".join(lines), "parse_mode": "HTML", "disable_web_page_preview": True, "reply_markup": _menu_kb()})
 
 def poll_forever() -> None:
