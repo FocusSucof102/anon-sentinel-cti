@@ -23,7 +23,7 @@ def _to_clear_polish(txt: str) -> str:
     out = txt
     for pat, pl in reps:
         out = re.sub(pat, pl, out, flags=re.IGNORECASE)
-    return _to_clear_polish(out)
+    return out
 
 def extract_essence(title: str, raw_text: str, max_len: int = 380) -> str:
     """Wybiera pelne, merytoryczne zdania z opisu bez duplikowania tytulu i bez ucinania."""

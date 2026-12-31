@@ -1,10 +1,37 @@
 {
   "seal_standard": "OMNIA-DAILY-MERKLE-ANCHOR-v1.0",
-  "sealed_at_utc": "2026-12-30T12:47:26.725816+00:00",
+  "sealed_at_utc": "2026-12-31T11:47:34.345478+00:00",
   "node": "EU-Central / Wrocław, PL (51.1079N, 17.0385E)",
   "all_chains_intact": true,
-  "super_root_sha3_512": "2404242dbc82a6a3da92f12e82498ec3ae045b8be7ccb41f8832301f6812290f83d47cd9c331d803732443094646c7412aa0296bd5ac6949490b8a520805ec6a",
+  "super_root_sha3_512": "b54b590f536f79c7cd69070e669e67331f69383f73d07d6e420b0f6b589569162add566620e044b7804347ef6e0e8e3a8dfa327781c68a4afad2c434a4526f3c",
   "archives": [
+    {
+      "file": "frontier_theories_1m.jsonl",
+      "records": 4,
+      "verified_quality_records": 4,
+      "chain_intact": true,
+      "errors": [],
+      "head_sha256": "79c1e8677abfd53e2439d1002b079a2063ab00c2a8b54964bb50c6c5702b633f",
+      "head_sha3_512": "90e7f445e905ecafea2421a20c4434d0fdae69104c8506589ea51f0769aa69659f6911a4ad85ffe863f44ea63e8323646858fe0e9d835eb837b5c97f1bf77e38"
+    },
+    {
+      "file": "lex_civitas_1m.jsonl",
+      "records": 1,
+      "verified_quality_records": 1,
+      "chain_intact": true,
+      "errors": [],
+      "head_sha256": "fc0479e4e6993e1a608d9e22d3065da4be723a7cbc2ae2fb6a9eed303533adf4",
+      "head_sha3_512": "4e4ff3fb2fe44450c19d0021f99bd8f8feba4d02cc59258b6bd41afc942f4e600710f8af7369d7f8394dc7c81ca839423897899f36b0657b7ed4466a4e025fbd"
+    },
+    {
+      "file": "manifest_symbiozy_1m.jsonl",
+      "records": 3,
+      "verified_quality_records": 3,
+      "chain_intact": true,
+      "errors": [],
+      "head_sha256": "51902bc2c56e99f3e856828bd1ad24f7caa046b2f6f708d7db4e3edbeebacfda",
+      "head_sha3_512": "39ba642dc32789d8aac4278de3767a48fb5cbbf24a07af9d4243e2e6e1c94f5754cdb81586bae41d3efa414f65ed8608c74eef6246dbfc393ab8931677f1fe6e"
+    },
     {
       "file": "observer_anchor_40y.jsonl",
       "records": 3,
@@ -13,6 +40,15 @@
       "errors": [],
       "head_sha256": "d7944514706670aa812e8bfdd49a02793ea86709e69ec11bd6c20294839b9827",
       "head_sha3_512": "c86e6cfdaeb5a9bf82e4cdd4fae6002ef75884c4980a415ec94c6067ebda446964da5a5967de001cdee8bbc7a9b5f577eb4bf072712688930956aaee7a4f2e7b"
+    },
+    {
+      "file": "soma_consciousness_1m.jsonl",
+      "records": 1,
+      "verified_quality_records": 1,
+      "chain_intact": true,
+      "errors": [],
+      "head_sha256": "ec34870fc2bcfdd673c617354c346884374a2f59b9b82c5f6e8c4cd27f677a34",
+      "head_sha3_512": "4e4105b8d985ffe8713434964efb42f6d62544190a421df6e56c87b88ac0a508ccc5282d529c5cf13352c002d76285aa6909fa3a1b1935db287c407c9870e5cf"
     }
   ]
 }
