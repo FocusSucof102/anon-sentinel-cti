@@ -1,6 +1,6 @@
 {
   "seal_standard": "OMNIA-DAILY-MERKLE-ANCHOR-v1.0",
-  "sealed_at_utc": "2027-01-01T10:47:43.160810+00:00",
+  "sealed_at_utc": "2027-01-02T11:10:12.915115+00:00",
   "node": "EU-Central / Wrocław, PL (51.1079N, 17.0385E)",
   "all_chains_intact": true,
   "super_root_sha3_512": "b54b590f536f79c7cd69070e669e67331f69383f73d07d6e420b0f6b589569162add566620e044b7804347ef6e0e8e3a8dfa327781c68a4afad2c434a4526f3c",
